@@ -10,10 +10,11 @@ app.listen(PORT, () => {
     console.log(`Server jalan di http://localhost:${PORT}`);
 });
 
-app.get("/tentang", (req, res) => {
-    res.send("Ini project latihan Git dengan Express.");
+app.use((req, res, next) => {
+    console.log(`${req.method} ${req.url}`);
+    next();
 });
 
-app.get("/api/status", (req, res) => {
-    res.json({ status: "ok", kota: "Palembang" });
+app.get("/ping", (req, res) => {
+    res.send("pong");
 });
