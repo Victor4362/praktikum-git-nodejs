@@ -9,3 +9,8 @@ app.get("/", (req, res) => {
 app.listen(PORT, () => {
     console.log(`Server jalan di http://localhost:${PORT}`);
 });
+
+app.use((req, res, next) => {
+    console.log(`${req.method} ${req.url}`);
+    next();
+});
