@@ -9,3 +9,7 @@ app.get("/", (req, res) => {
 app.listen(PORT, () => {
     console.log(`Server jalan di http://localhost:${PORT}`);
 });
+
+app.get("/tentang", (req, res) => {
+    res.send("Ini project latihan Git dengan Express.");
+});
